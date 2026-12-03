@@ -95,7 +95,13 @@
 		{/snippet}
 	</Popover.Trigger>
 	<Popover.Content class="w-(--bits-popover-anchor-width) min-w-64 p-0" align="start">
-		<Command.Root filter={filtrar}>
+		<!--
+			disableInitialScroll: al abrirse, la lista marca la primera opción y la desplaza a la
+			vista con scrollIntoView. En ese instante el panel flotante todavía no está posicionado
+			(bits-ui lo deja fuera de pantalla mientras lo mide), por lo que el navegador desplazaba
+			la página completa y la vista saltaba.
+		-->
+		<Command.Root filter={filtrar} disableInitialScroll>
 			<Command.Input placeholder={textoBusqueda} />
 			<Command.List>
 				<Command.Empty>{textoSinResultados}</Command.Empty>

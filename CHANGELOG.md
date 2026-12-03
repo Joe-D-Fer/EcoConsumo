@@ -108,6 +108,9 @@ Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**.
   como en la portada de la presentación (2026-11-22).
 - Salir de la página de GeoGebra producía un error 500: al desmontar el componente se quitaban los
   observadores de un applet ya eliminado. Ahora se omite ese paso tras `remove()` (2026-12-03).
+- Abrir una lista desplegable con búsqueda (comuna, catálogo de artefactos) hacía saltar la página: la
+  lista desplazaba la primera opción a la vista antes de que el panel flotante estuviera posicionado.
+  Se desactiva ese desplazamiento inicial con `disableInitialScroll` en `Buscador.svelte` (2026-12-03).
 
 ### Eliminado
 
