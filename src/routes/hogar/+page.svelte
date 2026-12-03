@@ -64,9 +64,11 @@
 
 	{#if referencia.sonProvisorios}
 		<Alert.Root>
-			<Alert.Title>Datos de ejemplo</Alert.Title>
+			<Alert.Title>Algunos valores son estimaciones</Alert.Title>
 			<Alert.Description>
-				Los precios, las comunas y el catálogo son provisorios y se reemplazarán por los datos investigados.
+				Los precios por comuna provienen de los pliegos tarifarios de octubre a diciembre de 2026, con IVA. El
+				cargo fijo de algunas compañías y parte del catálogo son estimaciones: para mayor precisión, corrige el
+				precio con el de tu boleta.
 			</Alert.Description>
 		</Alert.Root>
 	{/if}

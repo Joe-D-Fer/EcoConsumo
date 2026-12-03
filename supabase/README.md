@@ -3,8 +3,10 @@
 - `migrations/20261122190000_esquema_inicial.sql`: tablas, vista, funciones y seguridad.
 - `migrations/20261123120000_varias_distribuidoras_por_comuna.sql`: permite que una comuna sea atendida por
   más de una compañía distribuidora.
-- `seed.sql`: datos de **ejemplo** (los mismos de `src/lib/datos/ejemplo.ts`). Se puede ejecutar varias
-  veces.
+- `seed.sql`: datos de referencia investigados (326 comunas, 16 compañías, 23 artefactos), los mismos de
+  `src/lib/datos/ejemplo.ts`. Se puede ejecutar varias veces. **No editar a mano:** ambos archivos los
+  genera `python supabase/generar_datos.py` desde `entregables/etapa 3/EcoConsumo_Tarifas.xlsx`; las
+  fuentes y los criterios (red aérea, IVA, compañía principal, cargo fijo) están en ese script.
 
 ## Modelo de datos
 
@@ -93,9 +95,9 @@ insert into public.comuna_distribuidoras (comuna_id, distribuidora_id, principal
 values ('<comuna>', '<distribuidora>', false);
 ```
 
-**Datos provisorios:** mientras alguna distribuidora, tarifa de comuna o artefacto del catálogo no tenga
-`fuente`, la aplicación muestra el aviso «Datos de ejemplo». Al cargar los datos de Bairon y Andre, completar
-la fuente de cada fila.
+**Estimaciones:** mientras alguna distribuidora, tarifa de comuna o artefacto del catálogo no tenga
+`fuente`, la aplicación muestra el aviso «Algunos valores son estimaciones». Al confirmar un valor, agregar
+su fuente en `generar_datos.py` y volver a generar.
 
 **Mismas reglas que la aplicación:** las restricciones `check` de `artefactos_hogar` son las de
 `validarArtefacto()` (`src/lib/matematica/funciones.ts`): potencia > 0, cantidad entera ≥ 1, horas entre 0 y

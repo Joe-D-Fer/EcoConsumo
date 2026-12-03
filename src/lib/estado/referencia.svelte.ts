@@ -1,8 +1,8 @@
 /**
  * Datos de referencia: compañías distribuidoras, comunas con su tarifa y catálogo de artefactos.
  *
- * Se parte con los datos de ejemplo y, si hay base de datos configurada, se reemplazan por los de
- * Supabase al cargar la aplicación. Si la base de datos no responde, se mantienen los de ejemplo.
+ * Se parte con los datos de respaldo (`ejemplo.ts`) y, si hay base de datos configurada, se reemplazan por los de
+ * Supabase al cargar la aplicación. Si la base de datos no responde, se mantienen los de respaldo.
  */
 import * as ejemplo from '#lib/datos/ejemplo.js';
 import { hayBaseDeDatos, leerReferencia } from '#lib/datos/supabase.js';
@@ -15,10 +15,9 @@ export class EstadoReferencia {
 	/** Origen de los datos que se están mostrando. */
 	origen = $state<'ejemplo' | 'supabase'>('ejemplo');
 
-	/** Hay datos sin fuente: se muestra el aviso de datos provisorios. */
+	/** Hay datos sin fuente (estimaciones): se muestra un aviso. */
 	sonProvisorios = $derived(
-		this.origen === 'ejemplo' ||
-			this.distribuidoras.some((d) => !d.fuente) ||
+		this.distribuidoras.some((d) => !d.fuente) ||
 			this.comunas.some((c) => c.servicios.some((s) => s.tarifa && !s.fuente)) ||
 			this.catalogo.some((a) => !a.fuente)
 	);
@@ -27,7 +26,7 @@ export class EstadoReferencia {
 		if (!hayBaseDeDatos) return;
 		try {
 			const datos = await leerReferencia();
-			// Una base de datos vacía no reemplaza a los datos de ejemplo.
+			// Una base de datos vacía no reemplaza a los datos de respaldo.
 			if (datos.comunas.length === 0 || datos.distribuidoras.length === 0) return;
 			this.distribuidoras = datos.distribuidoras;
 			this.comunas = datos.comunas;

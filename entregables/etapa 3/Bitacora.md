@@ -67,7 +67,7 @@ Estado: **Realizada** · **Pendiente** = tarea planificada para las fechas sigui
 | 43 | Jue 26-11-2026 | 21:10–22:30 | Clase | Entrega de la presentación (.pptx) a la docente | Joe, Andre, Bairon | Pendiente | — |
 | 44 | Vie 27-11-2026 | 17:00–19:00 | Autónoma | Revisión del diseño de la interfaz en computador y celular; lista de observaciones | Andre | Pendiente | Reprogramada desde el 23-11 |
 | 45 | Vie 27-11-2026 | 19:00–21:00 | Autónoma | Pruebas beta de la aplicación con datos de un hogar real y comparación con la boleta | Bairon, Andre | Pendiente | — |
-| 46 | Sáb 28-11-2026 | 10:00–13:00 | Autónoma | Carga de las tarifas y del catálogo investigados en la base de datos; corrección de los errores y observaciones detectados en las pruebas | Joe | Pendiente | — |
+| 46 | Jue 03-12-2026 | 15:00–16:45 | Autónoma | Carga de las tarifas y del catálogo investigados en la base de datos: 326 comunas con su compañía y precio con IVA, cargo fijo según los pliegos tarifarios oficiales y catálogo del Manual Estado Verde | Joe | Realizada | supabase/generar_datos.py, seed.sql (horario estimado; reprogramada desde el 28-11) |
 | 47 | Sáb 28-11-2026 | 16:00–17:30 | Autónoma | Revisión de los comentarios del código y del README | Andre | Pendiente | — |
 | 48 | Lun 30-11-2026 | 20:00–21:30 | Autónoma | Primer ensayo de la presentación con control de tiempos | Joe, Andre, Bairon | Pendiente | — |
 | 49 | Mié 02-12-2026 | 20:00–21:30 | Autónoma | Ensayo general con demostración en vivo y verificación del despliegue | Joe, Andre, Bairon | Pendiente | — |

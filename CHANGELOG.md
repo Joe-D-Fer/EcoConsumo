@@ -9,6 +9,13 @@ Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**.
 
 ### Agregado
 
+- Datos de referencia investigados (2026-12-03): 326 comunas de 16 regiones con su compañía distribuidora
+  (16 compañías; varias por comuna cuando corresponde) y el precio del kWh con IVA, desde la investigación
+  de tarifas de Bairon (TarifasChile, red aérea BT1a); cargo fijo mensual según los pliegos oficiales de
+  Enel, Chilquinta, Casablanca, Litoral y la CEC, o según fuente secundaria o estimación; catálogo de 23
+  artefactos con la potencia y el standby del Manual Estado Verde (MMA). El script
+  `supabase/generar_datos.py` genera `supabase/seed.sql` y el respaldo `src/lib/datos/ejemplo.ts`.
+
 - `CLAUDE.md` con el contexto del proyecto.
 - `ROADMAP.md` y `CHANGELOG.md` para documentar el plan y los cambios de desarrollo.
 - Módulo matemático `src/lib/matematica/` con funciones puras: funciones de consumo y costo,
@@ -84,6 +91,8 @@ Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**.
 
 ### Cambiado
 
+- El aviso de «Mi hogar» indica qué valores son estimaciones en lugar de «Datos de ejemplo»; ya no aparece
+  solo por usar los datos de respaldo (2026-12-03).
 - Comentarios de `ejemplo.ts`, `hogares-tipo.ts` y `supabase/seed.sql` actualizados con las filas vigentes de la
   bitácora (35 y 36) y con Bairon como responsable del catálogo de artefactos (2026-12-03).
 - Los datos de referencia se leen desde Supabase cuando está configurado; si no, se usan los de ejemplo
