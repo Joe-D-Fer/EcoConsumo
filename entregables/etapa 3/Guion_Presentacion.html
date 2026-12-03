@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion EcoConsumo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guion de escena para leer en voz alta, claro y sereno; nada que distraiga al leer.
+   IDEA: un apuntador (teleprompter) con su línea de tiempo, como la consola de un presentador.
+   PICTURE: la línea de tiempo de 10 minutos con los turnos de cada integrante y la aguja del cronómetro.
+   COLOUR and TYPE: fondo casi negro de la portada de Bairon; naranja #F98C00, verde hoja #8CE000 y azul eléctrico
+   por integrante. Outfit para títulos, Atkinson Hyperlegible para el texto que se lee.
+   LAYOUT: cabecera con la línea de tiempo y filtros; luego una columna de lectura con horas colgantes. */
+:root{color-scheme:dark;--bg:#0e0f0d;--panel:#181a16;--line:#2c2f28;--ink:#f3f3ee;--mute:#a6a99f;
+  --bairon:#F98C00;--andre:#8CE000;--joe:#5CC8FF}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(28px,4vw,56px) 0 20px}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+.meta{color:var(--mute);margin:10px 0 24px}
+.meta b{color:var(--ink)}
+.fig{position:relative;height:118px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.clock{display:flex;gap:8px;align-items:center}
+.time{font-family:Outfit,sans-serif;font-weight:800;font-size:28px;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.status{color:var(--mute);font-size:14px;white-space:nowrap}
+main{padding-bottom:64px}
+.speaker{margin-top:44px;padding-bottom:6px;border-bottom:2px solid var(--c);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.speaker h2{font-size:clamp(26px,3.4vw,34px);color:var(--c)}
+.speaker span{color:var(--mute);white-space:nowrap}
+.slide{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:4px 20px;padding:26px 0;border-bottom:1px solid var(--line);
+  scroll-margin-top:90px;transition:background .3s}
+.slide.now{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%)}
+.at{font-family:Outfit,sans-serif;font-weight:800;font-size:26px;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
+.at small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.slide h3{font-size:22px;font-weight:600;margin-bottom:10px}
+.slide h3 em{font-style:normal;color:var(--mute);font-weight:600}
+.say p{margin:0 0 12px;max-width:68ch;font-size:18px}
+.act{display:inline;font-size:15px;font-style:italic;color:var(--c);border:1px dashed color-mix(in srgb,var(--c) 70%,transparent);
+  border-radius:6px;padding:1px 7px;margin-right:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{margin:6px 0 0;padding:12px 14px;background:var(--panel);border-left:3px solid var(--c);border-radius:4px;font-size:15px;color:var(--mute);max-width:68ch}
+.note strong{color:var(--ink)}
+section.extra{margin-top:56px}
+section.extra h2{font-size:28px;margin-bottom:16px}
+ul.tips{padding-left:1.2em;max-width:72ch}ul.tips li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:400}
+.who{white-space:nowrap;font-weight:700}
+.hide{display:none}
+@media(max-width:600px){.slide{grid-template-columns:minmax(0,1fr)}.at{font-size:22px}.at small{display:inline;margin-left:8px}
+  .time{font-size:24px}.status{flex-basis:100%}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap">
+  <h1>Guion de la presentación de EcoConsumo</h1>
+  <p class="meta">Presentación en vivo del <b>3 de diciembre de 2026</b> · duración permitida <b>8 a 10 minutos</b> · objetivo <b>9 a 9,5 minutos</b>.
+    El texto <span class="act" style="--c:var(--mute)">así</span> es una acción y no se lee.</p>
+  <div class="fig" id="fig"><svg id="tl" role="img" aria-label="Línea de tiempo de la presentación por integrante"></svg></div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Mostrar el guion de"></div>
+    <div class="clock">
+      <span class="time" id="time" aria-live="off">0:00</span>
+      <button id="go" type="button">Iniciar</button>
+      <button id="reset" type="button" aria-label="Reiniciar cronómetro">↺</button>
+      <span class="status" id="status">Cronómetro para ensayar</span>
+    </div>
+  </div>
+</div>
+<main class="wrap" id="main"></main>
+<script>
+{
+const D={"slides": [{"sp": "bairon", "n": "1", "title": "Portada", "a": 0, "b": 35, "p": ["Buenas noches, profesora Nicole Godoy y compañeros. Somos el equipo de EcoConsumo, integrado por Andresaint Antoine, Joe Fernández y quien les habla, Bairon Tapia. Presentamos el proyecto «EcoConsumo: análisis y optimización del consumo eléctrico residencial en Chile mediante modelación matemática», de la asignatura Funciones y Matrices, sección V-FB50-N2-P14-C1, de la carrera Analista Programador.", "En resumen, es una aplicación web que estima el consumo y el costo de cada artefacto del hogar, con el precio del kWh de su comuna, y permite simular cambios de hábitos."], "notes": []}, {"sp": "bairon", "n": "2", "title": "Contexto y problemática", "a": 35, "b": 85, "p": ["En Chile, las tarifas eléctricas han subido: la Comisión Nacional de Energía proyectó un alza promedio de 4,9 % desde julio de 2026. Además, el precio del kWh varía según la región, la comuna y la compañía distribuidora: va desde $114,5 en Mejillones hasta $255 en Cañete, sin IVA.", "El problema es que la boleta informa solo el consumo total del mes, sin desglose por artefacto, por lo que las personas no saben cuáles generan mayor gasto. La consecuencia es que les cuesta reducir su consumo y pagan más.", "Como solución proponemos EcoConsumo: con la comuna del hogar asigna la compañía y el precio del kWh, estima el consumo y el costo de cada artefacto y permite simular cambios de hábitos."], "notes": []}, {"sp": "bairon", "n": "3", "title": "Objetivo y preguntas de investigación", "a": 85, "b": 125, "p": ["Nuestro objetivo general es desarrollar un prototipo de aplicación web que permita calcular y optimizar el consumo eléctrico de un usuario cliente de la red eléctrica de Chile.", "Planteamos cuatro preguntas de investigación. Dos de matemática: qué datos de cada artefacto se necesitan para estimar su consumo, y qué gráficos comunican mejor el consumo y su evolución. Y dos de programación: cómo desplegar la aplicación en Vercel, y qué paradigma de programación conviene usar."], "notes": []}, {"sp": "bairon", "n": "4", "title": "Bitácora", "a": 125, "b": 160, "p": ["Organizamos el trabajo con una bitácora, que se adjunta completa, en tres etapas: lanzamiento, uso de evidencias y producto. Registramos 50 tareas: 17 en clases y 33 en horas autónomas.", "Joe lideró el software y la matemática. Andre se encargó de las fuentes y la bibliografía. Yo investigué las tarifas de 326 comunas y el catálogo de artefactos, y diseñé la parte visual de la presentación.", "Ahora, Andre presenta la justificación del producto."], "notes": []}, {"sp": "andre", "n": "5", "title": "Justificación del producto", "a": 160, "b": 205, "p": ["Gracias, Bairon. ¿Por qué EcoConsumo? Porque los consumidores de la red eléctrica de Chile tienen un incentivo directo para usarla: en un contexto de alzas de tarifas, les permite reducir su gasto.", "Destacamos tres ventajas. Primero, al calcular el costo de cada artefacto, el usuario identifica fácilmente cuáles impactan más en su boleta. Segundo, el precio del kWh se asigna según su comuna y compañía distribuidora, por lo que la estimación refleja la tarifa de su zona; así respondemos a la variabilidad de precios que señalamos en la problemática. Tercero, el usuario recibe una retroalimentación clara, con gráficos y simulación de hábitos, que le permite aplicar técnicas de ahorro en su hogar."], "notes": []}, {"sp": "andre", "n": "6", "title": "Respuestas con sus fuentes", "a": 205, "b": 290, "p": ["A continuación respondemos las cuatro preguntas de investigación, cada una con su fuente.", "Pregunta 1: para estimar el consumo de un artefacto se necesitan su potencia en watts, la cantidad de unidades, las horas de uso al día, los días de uso al mes y la potencia en standby, es decir, lo que consume enchufado sin estar en uso. Con esos datos se modela la función de consumo. La fuente es el estudio de Fung y colaboradores, de 2003, sobre el consumo en standby de los artefactos del hogar.", "Pregunta 2: según Stephen Few, los gráficos de barras permiten comparar el consumo entre artefactos, y los gráficos de líneas, mostrar su evolución en el tiempo.", "Pregunta 3: el código en TypeScript y Svelte se almacena en GitHub; al conectar el repositorio con Vercel, la aplicación se publica automáticamente en internet con cada cambio, según la documentación de Vercel Academy.", "Pregunta 4: lo más adecuado es una combinación de paradigmas: objetos para representar los artefactos y funciones para procesar los datos y realizar los cálculos, según la documentación de TypeScript de Microsoft.", "Ahora, Joe les mostrará la aplicación funcionando."], "notes": []}, {"sp": "joe", "n": "7", "title": "Demostración en vivo", "a": 290, "b": 385, "p": ["Gracias, Andre. EcoConsumo es una aplicación web pública, sin inicio de sesión; pueden escanear el código QR para probarla. Haré una simulación en vivo.", "[Mi hogar → elegir la comuna Maipú] Primero ingreso la comuna, en este caso Maipú. La aplicación asigna automáticamente la compañía distribuidora, el precio del kWh y el cargo fijo; así incorporamos la observación de la profesora sobre la variabilidad de precios.", "[Cargar el hogar tipo «Familia de cuatro personas»] Luego cargo un hogar tipo: una familia de cuatro personas, con doce artefactos. [Cambiar las horas de uso de un artefacto] Si cambio las horas de uso, el consumo se recalcula en el acto: esa es la función de consumo.", "[Resultados] El hogar consume 192,6 kWh al mes, con una boleta estimada de $39.527, y el refrigerador aporta el 28 % del total. El gráfico de barras representa el vector de consumo; el de líneas, la sucesión del consumo mes a mes; y abajo está la matriz de artefactos por meses.", "[Simulación → «Desenchufar todo al no usar» y reducir las horas del televisor y del hervidor] Con estos cambios, el ahorro es de $6.367 al mes, es decir, $76.402 en doce meses.", "[Volver a la presentación, diapositiva 8] Ahora veamos la matemática que hay detrás de estos resultados."], "notes": ["Antes de empezar: dejar la aplicación abierta en una pestaña con la comuna sin elegir, y abrir una vez la pestaña **GeoGebra** para que la calculadora quede cargada.", "**Plan B (sin conexión o si algo falla):** narrar lo mismo sobre las capturas de la diapositiva 7. No intentar arreglar nada en vivo."]}, {"sp": "joe", "n": "8", "title": "Esquema de nociones matemáticas y GeoGebra", "a": 385, "b": 480, "p": ["Este esquema resume cómo cada noción de la asignatura calcula un resultado.", "Uno, la función de consumo entrega el consumo de cada artefacto. Dos, esos resultados forman el vector de consumo E. Tres, su sumatoria da el total del hogar, 192,63 kWh. Cuatro, ese total entra en la función lineal de costo, C de E igual a p por E más F: $39.527. Cinco, el vector E por los días de cada mes forma la matriz de artefactos por meses. Y seis, la suma de cada columna es un término de la sucesión del consumo mensual, y el ahorro acumulado es una sucesión aritmética.", "[Cambiar a la aplicación → pestaña GeoGebra, vista «Función de costo»] La aplicación construye los mismos modelos en GeoGebra, la calculadora que usamos en clases, con los datos del hogar. Esta es la función de costo: la recta C de E, y el punto verde es el consumo de este hogar. GeoGebra calcula el mismo costo que la aplicación: coinciden.", "[Vista «Vectores y matriz»] Aquí GeoGebra recibe los vectores de potencia, horas y días, y calcula el vector E, la sumatoria y la matriz; el total vuelve a coincidir.", "[Volver a la presentación, diapositiva 9] En el código, estas nociones son funciones puras en un módulo propio, separado de la interfaz."], "notes": ["**Plan B:** si GeoGebra no carga, mostrar la captura «GeoGebra: C(E) coincide con la app» de la diapositiva 7."]}, {"sp": "joe", "n": "9", "title": "Conclusiones, reflexiones y viabilidad", "a": 480, "b": 535, "p": ["En conclusión, el objetivo se cumplió: EcoConsumo calcula y permite optimizar el consumo artefacto por artefacto, con la tarifa de la comuna, y está publicada en Vercel con base de datos en Supabase.", "Como reflexión, las nociones matemáticas dejaron de ser ejercicios aislados: cada una responde una pregunta concreta del hogar.", "También evaluamos, como planteó la profesora, si EcoConsumo es económicamente viable como producto para vender, por ejemplo, a una empresa eléctrica o a una entidad del Estado. Nuestra conclusión es que, por ahora, no: aunque es una herramienta útil, es difícil monetizarla, y habría que mejorar su interfaz de usuario. En el caso del Estado, las licitaciones públicas para este tipo de herramientas o estudios son muy exigentes con el historial y la experiencia de los equipos; como somos estudiantes, esa vía no sería posible.", "Como proyección, queremos actualizar las tarifas y conectar medidores inteligentes para medir en lugar de estimar."], "notes": []}, {"sp": "joe", "n": "10", "title": "Mapa de impacto TFL", "a": 535, "b": 560, "p": ["Finalmente, el mapa de impacto. Funciones y Matrices se apoya en Álgebra e impacta en la carrera: las funciones puras, en Programación Orientada a Objeto; los vectores, matrices y sumatorias, en Bases de Datos; los gráficos, en Front End; y el desarrollo completo de una aplicación, en Proyecto Integrado.", "Andre cierra con la bibliografía."], "notes": []}, {"sp": "andre", "n": "11–12", "title": "Bibliografía y cierre", "a": 560, "b": 585, "p": ["Gracias, Joe. Por último, la bibliografía, en formato APA 7 y en orden alfabético. Incluye artículos científicos, noticias sobre el alza de tarifas, datos de tarifas por comuna, material del curso y documentación oficial de las herramientas utilizadas. [Pasar a la diapositiva 12]", "Con esto finalizamos nuestra presentación. Muchas gracias por su atención; quedamos atentos a sus preguntas."], "notes": []}], "tips": ["**Si van atrasados** (Joe empieza después de las 5:00): en la diapositiva 8 mostrar solo la vista «Función de costo» de GeoGebra; en la 9, omitir la proyección (nunca la viabilidad, que pidió la profesora); en la 10, decir solo la primera oración y «Andre cierra con la bibliografía».", "**Si van adelantados** (Joe empieza antes de las 4:20): en GeoGebra, mostrar también la vista «Sucesión» (por mes y acumulado).", "No bajar de 8:00: si al terminar la diapositiva 10 el reloj marca menos de 7:30, Joe explica también las competencias desarrolladas (modelar un problema real con funciones, verificar resultados con GeoGebra y pruebas unitarias, y trabajo colaborativo)."], "qs": [["¿De dónde salen las tarifas?", "Bairon", "Investigación propia: 522 registros en 326 comunas (TarifasChile, Mapache.ai)."], ["¿Por qué se suma el standby?", "Andre", "El artefacto consume mientras está enchufado sin usarse: S · (24 − h) horas (Fung et al., 2003)."], ["¿Qué es la matriz M?", "Joe", "Filas = artefactos, columnas = meses; Mᵢⱼ = Eᵢ · Dⱼ / 30, con los días reales de cada mes."], ["¿Por qué el ahorro es una sucesión aritmética?", "Joe", "El ahorro mensual r es constante, así que Aₙ = n · r."], ["¿Cómo se publica la app?", "Andre", "GitHub conectado a Vercel: cada cambio se despliega automáticamente."], ["¿Qué faltaría para venderla?", "Joe", "Una forma de monetizarla, una interfaz más pulida y un equipo con historial comprobable para postular a licitaciones."]]};
+const NAMES={bairon:'Bairon',andre:'Andre',joe:'Joe'};
+const FULL={bairon:'Bairon Tapia',andre:'Andresaint Antoine',joe:'Joe Fernández'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]/g,'<span class="act">$1</span>');
+const total={};for(const s of D.slides)total[s.sp]=(total[s.sp]||0)+s.b-s.a;
+const main=document.getElementById('main');
+
+let html='',last=null;
+D.slides.forEach((s,i)=>{
+  if(s.sp!==last){
+    const blocks=D.slides.filter(x=>x.sp===s.sp);
+    html+=`<div class="speaker" data-sp="${s.sp}" style="--c:var(--${s.sp})"><h2>${esc(FULL[s.sp])}</h2><span>diapositivas ${esc(blocks.map(b=>b.n).join(', '))}</span></div>`;
+    last=s.sp;
+  }
+  html+=`<article class="slide" id="d${i}" data-sp="${s.sp}" style="--c:var(--${s.sp})">
+    <div class="at">${fmt(s.a)}<small>hasta ${fmt(s.b)}</small></div>
+    <div><h3>${s.n?`<em>${esc(s.n)} ·</em> `:''}${esc(s.title)}</h3>
+    <div class="say">${s.p.map(p=>`<p>${inline(p)}</p>`).join('')}</div>
+    ${s.notes.map(n=>`<p class="note">${inline(n)}</p>`).join('')}</div></article>`;
+});
+html+=`<section class="extra" data-sp="all"><h2>Control del tiempo</h2><ul class="tips">${D.tips.map(t=>`<li>${inline(t)}</li>`).join('')}</ul></section>
+<section class="extra" data-sp="all"><h2>Posibles preguntas de la profesora</h2>
+<table class="stack"><thead><tr><th>Pregunta</th><th>Responde</th><th>Idea clave</th></tr></thead><tbody>
+${D.qs.map(q=>{const k=q[1].toLowerCase();return `<tr data-who="${esc(k)}"><td>${inline(q[0])}</td><td class="who" style="color:var(--${esc(k)})">${esc(q[1])}</td><td>${inline(q[2])}</td></tr>`}).join('')}
+</tbody></table></section>`;
+main.innerHTML=html;
+
+// Filtro por integrante, con enlace propio (#bairon, #andre, #joe).
+const chips=document.getElementById('chips');
+const opts=[['todos','Todos',null],...Object.keys(NAMES).map(k=>[k,`${NAMES[k]} · ${fmt(total[k])}`,k])];
+chips.innerHTML=opts.map(([k,t,c])=>`<button type="button" data-f="${k}">${c?`<span class="dot" style="background:var(--${c})"></span>`:''}${esc(t)}</button>`).join('');
+function apply(){
+  const f=NAMES[location.hash.slice(1)]?location.hash.slice(1):'todos';
+  for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.f===f);
+  for(const el of main.querySelectorAll('[data-sp]'))el.classList.toggle('hide',f!=='todos'&&el.dataset.sp!==f&&el.dataset.sp!=='all');
+  for(const tr of main.querySelectorAll('tr[data-who]'))tr.classList.toggle('hide',f!=='todos'&&tr.dataset.who!==f);
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const f=b.dataset.f;if(f==='todos')history.replaceState(null,'',location.pathname+location.search);else location.hash=f;apply();});
+addEventListener('hashchange',apply);apply();
+
+// Línea de tiempo.
+const svg=document.getElementById('tl');const MAX=600;let now=0;
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,narrow=W<520;const x=s=>s/MAX*W;
+  const y0=28,bh=38;let g='';
+  g+=`<rect x="${x(480)}" y="${y0-6}" width="${x(600)-x(480)}" height="${bh+12}" fill="#ffffff" opacity=".06" rx="4"/>`;
+  for(const s of D.slides)g+=`<rect x="${x(s.a)+1}" y="${y0}" width="${Math.max(1,x(s.b)-x(s.a)-2)}" height="${bh}" rx="3" fill="var(--${s.sp})" opacity="${s.n&&+s.n%2?1:.82}"/>`;
+  const groups=[];for(const s of D.slides){const l=groups.at(-1);if(l&&l.sp===s.sp)l.b=s.b;else groups.push({sp:s.sp,a:s.a,b:s.b});}
+  for(const gr of groups){const w=x(gr.b)-x(gr.a);if(w>(narrow?44:60))g+=`<text x="${x(gr.a)+8}" y="${y0+bh/2+5}" font-size="${narrow?12:14}" font-weight="700" fill="#0e0f0d">${esc(NAMES[gr.sp])}</text>`;}
+  const ticks=narrow?[0,300,480,600]:[0,60,120,180,240,300,360,420,480,540,600];
+  for(const t of ticks){const lab=t===480?'8:00 mín.':t===600?'10:00 máx.':fmt(t);
+    g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${y0+bh+4}" y2="${y0+bh+10}" stroke="#a6a99f"/>`;
+    g+=`<text x="${x(t)}" y="${y0+bh+28}" font-size="13" fill="${t>=480?'#f3f3ee':'#a6a99f'}" text-anchor="${t===0?'start':t===600?'end':'middle'}">${lab}</text>`;}
+  g+=`<g id="needle" transform="translate(${x(Math.min(now,MAX))},0)"><line y1="${y0-14}" y2="${y0+bh+4}" stroke="#f3f3ee" stroke-width="2"/><circle cy="${y0-16}" r="5" fill="#f3f3ee"/></g>`;
+  svg.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+// Cronómetro de ensayo.
+const timeEl=document.getElementById('time'),go=document.getElementById('go'),statusEl=document.getElementById('status');
+let start=null,acc=0,timer=null,lastIdx=-1;
+function tick(){now=acc+(start?(Date.now()-start)/1000:0);timeEl.textContent=fmt(now);
+  const n=document.getElementById('needle');if(n)n.setAttribute('transform',`translate(${Math.min(now,MAX)/MAX*svg.clientWidth},0)`);
+  const idx=D.slides.findIndex(s=>now>=s.a&&now<s.b);
+  if(idx!==lastIdx){document.querySelector('.slide.now')?.classList.remove('now');
+    if(idx>=0){const s=D.slides[idx];document.getElementById('d'+idx).classList.add('now');
+      statusEl.textContent=`Debería ir en: ${s.n?'diap. '+s.n:s.title} (${NAMES[s.sp]})`;}
+    lastIdx=idx;}
+  if(idx<0&&now>0)statusEl.textContent=now>=MAX?'Se pasó de 10:00':now>=480?'Dentro del rango: cerrar ya':'Bajo 8:00';
+}
+go.addEventListener('click',()=>{if(start){acc+=(Date.now()-start)/1000;start=null;clearInterval(timer);go.textContent='Seguir';}
+  else{start=Date.now();timer=setInterval(tick,250);go.textContent='Pausar';}tick();});
+document.getElementById('reset').addEventListener('click',()=>{start=null;acc=0;clearInterval(timer);go.textContent='Iniciar';lastIdx=-2;tick();
+  statusEl.textContent='Cronómetro para ensayar';document.querySelector('.slide.now')?.classList.remove('now');});
+}
+</script>
+</body>
+</html>
