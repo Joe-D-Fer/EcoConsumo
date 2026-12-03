@@ -1,13 +1,13 @@
 # Guion de la presentación de EcoConsumo
 
-Presentación en vivo del 03-12-2026 · duración permitida: **8 a 10 minutos** · objetivo: **9 a 9,5 minutos**.
+Presentación en vivo del 03-12-2026 · duración permitida: **8 a 10 minutos** · objetivo: **9:30 a 9:45**.
 
 | Tramo | Diapositivas | Expone | Tiempo | Acumulado |
 |---|---|---|---|---|
 | Apertura | 1 a 4 | Bairon | 2:40 | 2:40 |
 | Justificación | 5 y 6 | Andre | 2:10 | 4:50 |
-| Producto, matemática y GeoGebra | 7 a 10 | Joe | 4:10 | 9:00 |
-| Cierre | 11 y 12 | Andre | 0:25 | 9:25 |
+| Producto, matemática, GeoGebra y viabilidad | 7 a 10 | Joe | 4:30 | 9:20 |
+| Cierre | 11 y 12 | Andre | 0:25 | 9:45 |
 
 Ritmo de referencia: unas 130 palabras por minuto. Hablar pausado; no leer la diapositiva palabra por palabra.
 El texto entre corchetes indica una acción y no se lee.
@@ -94,7 +94,7 @@ El texto entre corchetes indica una acción y no se lee.
 
 ---
 
-## Joe — diapositivas 7 a 10 (4:50–9:00)
+## Joe — diapositivas 7 a 10 (4:50–9:20)
 
 ### Diapositiva 7 · Demostración en vivo (4:50–6:25)
 
@@ -128,15 +128,14 @@ arreglar nada en vivo.
 
 > Este esquema resume cómo cada noción de la asignatura calcula un resultado.
 >
-> Uno, la función de consumo entrega el consumo de cada artefacto: el refrigerador, 54 kWh al mes. Dos, esos
+> Uno, la función de consumo entrega el consumo de cada artefacto. Dos, esos
 > resultados forman el vector de consumo E. Tres, su sumatoria da el total del hogar, 192,63 kWh. Cuatro, ese
 > total entra en la función lineal de costo, C de E igual a p por E más F: $39.527. Cinco, el vector E por los días
 > de cada mes forma la matriz de artefactos por meses. Y seis, la suma de cada columna es un término de la sucesión
 > del consumo mensual, y el ahorro acumulado es una sucesión aritmética.
 >
-> [Cambiar a la aplicación → pestaña GeoGebra, vista «Función de costo»] Para verificar estos cálculos, la
-> aplicación construye los mismos modelos en GeoGebra, la calculadora que usamos en clases, con los datos del
-> hogar. Esta es la función de costo: la recta C de E, y el punto verde es el consumo de este hogar. GeoGebra
+> [Cambiar a la aplicación → pestaña GeoGebra, vista «Función de costo»] La aplicación construye los mismos
+> modelos en GeoGebra, la calculadora que usamos en clases, con los datos del hogar. Esta es la función de costo: la recta C de E, y el punto verde es el consumo de este hogar. GeoGebra
 > calcula el mismo costo que la aplicación: coinciden.
 >
 > [Vista «Vectores y matriz»] Aquí GeoGebra recibe los vectores de potencia, horas y días, y calcula el vector E,
@@ -147,7 +146,7 @@ arreglar nada en vivo.
 
 **Plan B:** si GeoGebra no carga, mostrar la captura «GeoGebra: C(E) coincide con la app» de la diapositiva 7.
 
-### Diapositiva 9 · Conclusiones y reflexiones (8:00–8:30)
+### Diapositiva 9 · Conclusiones, reflexiones y viabilidad (8:00–8:55)
 
 > En conclusión, el objetivo se cumplió: EcoConsumo calcula y permite optimizar el consumo artefacto por artefacto,
 > con la tarifa de la comuna, y está publicada en Vercel con base de datos en Supabase.
@@ -155,21 +154,26 @@ arreglar nada en vivo.
 > Como reflexión, las nociones matemáticas dejaron de ser ejercicios aislados: cada una responde una pregunta
 > concreta del hogar.
 >
-> Como proyección, queremos actualizar las tarifas con cada fijación tarifaria, leer la boleta con una fotografía
-> y conectar medidores inteligentes para medir en lugar de estimar.
+> También evaluamos, como planteó la profesora, si EcoConsumo es económicamente viable como producto para vender,
+> por ejemplo, a una empresa eléctrica o a una entidad del Estado. Nuestra conclusión es que, por ahora, no:
+> aunque es una herramienta útil, es difícil monetizarla, y habría que mejorar su interfaz de usuario. En el caso
+> del Estado, las licitaciones públicas para este tipo de herramientas o estudios son muy exigentes con el
+> historial y la experiencia de los equipos; como somos estudiantes, esa vía no sería posible.
+>
+> Como proyección, queremos actualizar las tarifas y conectar medidores inteligentes para medir en lugar de
+> estimar.
 
-### Diapositiva 10 · Mapa de impacto TFL (8:30–9:00)
+### Diapositiva 10 · Mapa de impacto TFL (8:55–9:20)
 
-> Finalmente, el mapa de impacto. Funciones y Matrices, del segundo semestre, se apoya en Álgebra e impacta en
-> la carrera: las funciones puras, en Programación Orientada a Objeto; los vectores, matrices y sumatorias, en
-> Bases de Datos, como tablas y agregaciones; los gráficos, en Front End; y el desarrollo completo de una
-> aplicación, en Back End y Proyecto Integrado.
+> Finalmente, el mapa de impacto. Funciones y Matrices se apoya en Álgebra e impacta en la carrera: las
+> funciones puras, en Programación Orientada a Objeto; los vectores, matrices y sumatorias, en Bases de Datos; los
+> gráficos, en Front End; y el desarrollo completo de una aplicación, en Proyecto Integrado.
 >
 > Andre cierra con la bibliografía.
 
 ---
 
-## Andre — diapositivas 11 y 12 (9:00–9:25)
+## Andre — diapositivas 11 y 12 (9:20–9:45)
 
 > Gracias, Joe. Por último, la bibliografía, en formato APA 7 y en orden alfabético. Incluye artículos
 > científicos, noticias sobre el alza de tarifas, datos de tarifas por comuna, material del curso y documentación
@@ -181,10 +185,11 @@ arreglar nada en vivo.
 
 ## Control del tiempo
 
-- **Si van atrasados** (Joe empieza después de las 5:10): en la diapositiva 8 mostrar solo la vista «Función de
-  costo» de GeoGebra; en la 10, decir solo la primera y la última oración.
+- **Si van atrasados** (Joe empieza después de las 5:00): en la diapositiva 8 mostrar solo la vista «Función de
+  costo» de GeoGebra; en la 9, omitir la proyección (nunca la viabilidad, que pidió la profesora); en la 10, decir
+  solo la primera oración y «Andre cierra con la bibliografía».
 - **Si van adelantados** (Joe empieza antes de las 4:20): en GeoGebra, mostrar también la vista «Sucesión» (por
-  mes y acumulado); en la 9, agregar que una estimación es tan buena como sus datos.
+  mes y acumulado).
 - No bajar de 8:00: si al terminar la diapositiva 10 el reloj marca menos de 7:30, Joe explica también las
   competencias desarrolladas (modelar un problema real con funciones, verificar resultados con GeoGebra y pruebas
   unitarias, y trabajo colaborativo).
@@ -198,3 +203,4 @@ arreglar nada en vivo.
 | ¿Qué es la matriz M? | Joe | Filas = artefactos, columnas = meses; Mᵢⱼ = Eᵢ · Dⱼ / 30, con los días reales de cada mes. |
 | ¿Por qué el ahorro es una sucesión aritmética? | Joe | El ahorro mensual r es constante, así que Aₙ = n · r. |
 | ¿Cómo se publica la app? | Andre | GitHub conectado a Vercel: cada cambio se despliega automáticamente. |
+| ¿Qué faltaría para venderla? | Joe | Una forma de monetizarla, una interfaz más pulida y un equipo con historial comprobable para postular a licitaciones. |
