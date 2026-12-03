@@ -106,6 +106,8 @@ Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**.
 
 - El enchufe del logotipo quedaba invertido; ahora tiene las patas hacia el techo y el cable hacia abajo,
   como en la portada de la presentación (2026-11-22).
+- Salir de la página de GeoGebra producía un error 500: al desmontar el componente se quitaban los
+  observadores de un applet ya eliminado. Ahora se omite ese paso tras `remove()` (2026-12-03).
 
 ### Eliminado
 

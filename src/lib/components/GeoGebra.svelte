@@ -76,6 +76,8 @@
 	/** Bajo este ancho se oculta la vista algebraica para dar espacio al gráfico. */
 	const ANCHO_MINIMO_ALGEBRA = 640;
 	let perspectiva = '';
+	/** Se activa al desmontar el componente, cuando ya se llamó a `remove()` del applet. */
+	let eliminado = false;
 
 	/** Muestra la región del plano definida por la escena. */
 	function encuadrar(a: ApiGeoGebra, e: Escena): void {
@@ -101,6 +103,9 @@
 		encuadrar(a, e);
 		leerValores(a, nombres);
 		return () => {
+			// Al salir de la página el applet ya puede estar eliminado, y GeoGebra lanza un error si se
+			// le piden cambios después de remove().
+			if (eliminado) return;
 			for (const n of nombres) a.unregisterObjectUpdateListener(n);
 		};
 	}
@@ -147,6 +152,7 @@
 
 		return () => {
 			activo = false;
+			eliminado = true;
 			api?.remove();
 		};
 	});
