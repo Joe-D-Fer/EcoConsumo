@@ -77,6 +77,10 @@ Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**.
   `comuna_distribuidoras` (compañías de cada comuna y su principal), una tarifa por comuna y distribuidora,
   y la compañía elegida en `hogares`. En «Mi hogar», si la comuna tiene varias compañías, se puede elegir
   la que aparece en la boleta; si no, se usa la principal. Pruebas unitarias de la selección (2026-11-23).
+- Comunas de Curicó, Molina, Romeral y Teno (Maule) en `supabase/seed.sql` y en los datos de ejemplo,
+  atendidas por CGE (principal) y por la Cooperativa Eléctrica Curicó (CEC), con tarifas BT1a con IVA: CEC
+  según su pliego vigente desde el 01-12-2026; CGE según TarifasChile, con cargo fijo aún provisorio
+  (2026-12-03).
 
 ### Cambiado
 

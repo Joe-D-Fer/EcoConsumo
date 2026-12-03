@@ -56,6 +56,80 @@ insert into public.tarifas (comuna_id, distribuidora_id, precio_kwh, cargo_fijo,
 on conflict (comuna_id, distribuidora_id, vigente_desde) do update set
 	precio_kwh = excluded.precio_kwh, cargo_fijo = excluded.cargo_fijo;
 
+-- -----------------------------------------------------------------------------
+-- Curicó, Molina, Romeral y Teno (Maule): datos investigados el 03-12-2026
+--
+-- Cada comuna es atendida por dos compañías; la de cada hogar depende de su dirección y aparece en
+-- la boleta:
+--   CGE (principal): zonas urbanas. Precio neto de la energía BT1a, red aérea, desde el 01-10-2026,
+--     según TarifasChile (EcoConsumo_Tarifas.xlsx, Bairon); con IVA (19 %):
+--       Curicó  (STxE-1-A) 214,645  · 1,19 = 255,428 $/kWh
+--       Molina  (STxE-6-A) 214,645  · 1,19 = 255,428 $/kWh
+--       Romeral (STxE-1-A) 207,587  · 1,19 = 247,029 $/kWh
+--       Teno    (STxE-1-A) 203,0761 · 1,19 = 241,661 $/kWh
+--     El cargo fijo no se pudo obtener (el sitio de CGE no permite la consulta automatizada): queda
+--     el de la tarifa base, provisorio, y por eso estas filas no tienen fuente.
+--   CEC, Cooperativa de Abastecimiento de Energía Eléctrica Curicó Ltda.: atiende sectores de
+--     Curicó, Molina, Romeral, Teno y Chimbarongo. Tarifa BT1a vigente desde el 01-12-2026, valores
+--     con IVA:
+--       cargo fijo mensual (igual en las cuatro comunas)     4.844,276 $/mes
+--       transmisión 31,512 + energía E + compras de potencia 34,485
+--       + potencia base de distribución 43,853 + servicio público 0,911 (tramo hasta 350 kWh,
+--       exento de IVA) = 110,761 + E $/kWh, donde el cargo por energía E depende de la comuna:
+--       Curicó y Molina E = 170,936 → 281,697 $/kWh
+--       Romeral         E = 161,723 → 272,484 $/kWh
+--       Teno            E = 155,836 → 266,597 $/kWh
+-- Los precios se guardan con IVA, para que el costo estimado sea comparable con la boleta.
+-- -----------------------------------------------------------------------------
+
+insert into public.distribuidoras (id, nombre, precio_kwh, cargo_fijo, fuente) values
+	('cec', 'Cooperativa Eléctrica Curicó (CEC)', 281.697, 4844.276,
+		'Cooperativa de Abastecimiento de Energía Eléctrica Curicó Ltda. (2026). Tarifa de suministro eléctrico: vigente a contar del 1 de diciembre de 2026. https://www.cecltda.cl/archivos/tarifas/202612/v1.pdf')
+on conflict (id) do update set
+	nombre = excluded.nombre, precio_kwh = excluded.precio_kwh, cargo_fijo = excluded.cargo_fijo,
+	fuente = excluded.fuente, actualizado_en = now();
+
+insert into public.comunas (id, nombre, region) values
+	('curico',  'Curicó',  'Maule'),
+	('molina',  'Molina',  'Maule'),
+	('romeral', 'Romeral', 'Maule'),
+	('teno',    'Teno',    'Maule')
+on conflict (id) do update set
+	nombre = excluded.nombre, region = excluded.region;
+
+insert into public.comuna_distribuidoras (comuna_id, distribuidora_id, principal) values
+	('curico',  'cge', true),
+	('curico',  'cec', false),
+	('molina',  'cge', true),
+	('molina',  'cec', false),
+	('romeral', 'cge', true),
+	('romeral', 'cec', false),
+	('teno',    'cge', true),
+	('teno',    'cec', false)
+on conflict (comuna_id, distribuidora_id) do update set principal = excluded.principal;
+
+-- CGE: cargo fijo provisorio (el de su tarifa base), sin fuente hasta confirmarlo.
+insert into public.tarifas (comuna_id, distribuidora_id, precio_kwh, cargo_fijo, vigente_desde, fuente) values
+	('curico',  'cge', 255.428, 1100, '2026-10-01', null),
+	('molina',  'cge', 255.428, 1100, '2026-10-01', null),
+	('romeral', 'cge', 247.029, 1100, '2026-10-01', null),
+	('teno',    'cge', 241.661, 1100, '2026-10-01', null)
+on conflict (comuna_id, distribuidora_id, vigente_desde) do update set
+	precio_kwh = excluded.precio_kwh, cargo_fijo = excluded.cargo_fijo, fuente = excluded.fuente;
+
+-- CEC: todas con la misma fuente.
+insert into public.tarifas (comuna_id, distribuidora_id, precio_kwh, cargo_fijo, vigente_desde, fuente)
+select c.comuna_id, 'cec', c.precio_kwh, 4844.276, '2026-12-01',
+	'Cooperativa de Abastecimiento de Energía Eléctrica Curicó Ltda. (2026). Tarifa de suministro eléctrico: vigente a contar del 1 de diciembre de 2026. https://www.cecltda.cl/archivos/tarifas/202612/v1.pdf'
+from (values
+	('curico',  281.697),
+	('molina',  281.697),
+	('romeral', 272.484),
+	('teno',    266.597)
+) as c (comuna_id, precio_kwh)
+on conflict (comuna_id, distribuidora_id, vigente_desde) do update set
+	precio_kwh = excluded.precio_kwh, cargo_fijo = excluded.cargo_fijo, fuente = excluded.fuente;
+
 insert into public.catalogo_artefactos
 	(id, nombre, categoria, potencia_w, standby_w, horas_dia_sugeridas, dias_mes_sugeridos) values
 	('refrigerador',  'Refrigerador',        'Cocina',           150,  0,    24,   30),

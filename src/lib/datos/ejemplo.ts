@@ -8,11 +8,34 @@
  */
 import type { ArtefactoCatalogo, Comuna, Distribuidora } from './tipos';
 
+const FUENTE_CEC =
+	'Cooperativa de Abastecimiento de Energía Eléctrica Curicó Ltda. (2026). Tarifa de suministro eléctrico: ' +
+	'vigente a contar del 1 de diciembre de 2026. https://www.cecltda.cl/archivos/tarifas/202612/v1.pdf';
+
+/** Comuna del Maule atendida por CGE (principal) y por la Cooperativa Eléctrica Curicó. */
+function comunaCgeCec(id: string, nombre: string, precioCge: number, precioCec: number): Comuna {
+	return {
+		id,
+		nombre,
+		region: 'Maule',
+		servicios: [
+			{ distribuidoraId: 'cge', tarifa: { precioKwh: precioCge, cargoFijo: 1100 } },
+			{ distribuidoraId: 'cec', tarifa: { precioKwh: precioCec, cargoFijo: 4844.276 }, fuente: FUENTE_CEC }
+		]
+	};
+}
+
 export const distribuidoras: Distribuidora[] = [
 	{ id: 'enel', nombre: 'Enel Distribución', tarifaBase: { precioKwh: 200, cargoFijo: 1000 } },
 	{ id: 'cge', nombre: 'CGE', tarifaBase: { precioKwh: 210, cargoFijo: 1100 } },
 	{ id: 'chilquinta', nombre: 'Chilquinta', tarifaBase: { precioKwh: 205, cargoFijo: 1050 } },
-	{ id: 'saesa', nombre: 'Saesa', tarifaBase: { precioKwh: 220, cargoFijo: 1200 } }
+	{ id: 'saesa', nombre: 'Saesa', tarifaBase: { precioKwh: 220, cargoFijo: 1200 } },
+	{
+		id: 'cec',
+		nombre: 'Cooperativa Eléctrica Curicó (CEC)',
+		tarifaBase: { precioKwh: 281.697, cargoFijo: 4844.276 },
+		fuente: FUENTE_CEC
+	}
 ];
 
 export const comunas: Comuna[] = [
@@ -33,6 +56,12 @@ export const comunas: Comuna[] = [
 	},
 	{ id: 'rancagua', nombre: 'Rancagua', region: "O'Higgins", servicios: [{ distribuidoraId: 'cge' }] },
 	{ id: 'talca', nombre: 'Talca', region: 'Maule', servicios: [{ distribuidoraId: 'cge' }] },
+	// Datos investigados el 03-12-2026 (detalle en supabase/seed.sql). Precios con IVA.
+	// CGE: precio de TarifasChile con IVA; cargo fijo provisorio, por eso no tiene fuente.
+	comunaCgeCec('curico', 'Curicó', 255.428, 281.697),
+	comunaCgeCec('molina', 'Molina', 255.428, 281.697),
+	comunaCgeCec('romeral', 'Romeral', 247.029, 272.484),
+	comunaCgeCec('teno', 'Teno', 241.661, 266.597),
 	{
 		id: 'concepcion',
 		nombre: 'Concepción',
