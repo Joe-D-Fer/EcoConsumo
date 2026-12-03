@@ -5,7 +5,7 @@
  * y ajustarlo, en lugar de ingresar cada artefacto uno por uno.
  *
  * VALORES PROVISORIOS: las potencias y horas de uso son estimaciones razonables y deben revisarse con
- * el catálogo investigado (bitácora, fila 25). En el refrigerador, las horas representan el tiempo en
+ * el catálogo investigado (bitácora, fila 36). En el refrigerador, las horas representan el tiempo en
  * que funciona el compresor (alrededor de un tercio del día), no las 24 horas que permanece enchufado.
  */
 import type { Artefacto } from '#lib/matematica/index.js';

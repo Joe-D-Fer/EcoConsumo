@@ -3,8 +3,8 @@
  *
  * Los precios son valores ficticios y la asignación de comunas a distribuidoras debe verificarse.
  * Se usan cuando no hay base de datos configurada; los mismos datos están en `supabase/seed.sql`.
- * Se reemplazarán por la investigación de tarifas (Bairon, bitácora fila 24) y por el catálogo de
- * artefactos (Andre, fila 25) cuando se carguen en Supabase.
+ * Se reemplazarán por la investigación de tarifas (Bairon, bitácora fila 35) y por el catálogo de
+ * artefactos (Bairon, fila 36) cuando se carguen en Supabase.
  */
 import type { ArtefactoCatalogo, Comuna, Distribuidora } from './tipos';
 

@@ -4,7 +4,7 @@
 -- Los precios son ficticios y la asignación de comunas a distribuidoras debe verificarse.
 -- La columna "fuente" queda vacía a propósito: la aplicación muestra el aviso de datos
 -- provisorios mientras algún dato no tenga fuente. Se reemplazarán por la investigación de
--- tarifas (Bairon, bitácora fila 24) y el catálogo de artefactos (Andre, fila 25).
+-- tarifas (Bairon, bitácora fila 35) y el catálogo de artefactos (Bairon, fila 36).
 --
 -- Se puede ejecutar varias veces: actualiza las filas existentes.
 -- =============================================================================

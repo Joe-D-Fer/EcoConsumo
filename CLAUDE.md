@@ -75,15 +75,19 @@ se conocen; Joe las confirmará con ellos, junto con las tareas que falten en la
 - `Informe_Tecnico.docx/.pdf` — entrega Etapa 1.
 - `Tabla Etapa 2.docx` — entrega Etapa 2 (referencia de estilo: tabla con encabezado rojo INACAP).
 - `etapa 3/ABPro Etapa 3.pdf` — instrucciones y **rúbrica** de la Etapa 3 (15 indicadores).
-- `etapa 3/Presentación EcoConsumo.pptx` — presentación de 11 diapositivas; 1–4 y 7–10 aún sin contenido.
+- `etapa 3/Presentación EcoConsumo.pptx` — presentación final de 12 diapositivas (26-11-2026), toda editable. El
+  diseño visual se basa en las imágenes de Bairon (`etapa 3/diapositivas bairon/`), cuyas ilustraciones se reutilizan.
+- `etapa 3/EcoConsumo_Tarifas.xlsx` y `EcoConsumo_Catalogo_Artefactos.xlsx` — datos investigados por Bairon
+  (25-11), pendientes de cargar en Supabase.
 - `etapa 3/Bitacora.md` — **fuente de verdad** de la bitácora; `Bitacora.docx` se genera desde ella.
 
 Estructura obligatoria de la presentación: 1 portada (7 elementos de identificación) · 2 contexto y
 problemática · 3 objetivo y preguntas · 4 bitácora · 5–6 justificación con fuentes · 7 demostración del
 producto · 8 esquema de nociones matemáticas · 9 conclusiones · 10 mapa de impacto TFL · 11 bibliografía.
-Citas en formato APA 7, como en los informes ya entregados.
+Citas en formato APA 7, como en los informes ya entregados. La docente solo permite una diapositiva extra, y es
+la bibliografía (11 y 12).
 
-Datos aún desconocidos para la portada: **carrera** y **sección**.
+Carrera: **Analista Programador** (FB5-FB50-14) · Sección: **V-FB50-N2-P14-C1** · Sede Curicó.
 
 ## Bitácora
 

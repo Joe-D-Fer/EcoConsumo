@@ -80,6 +80,8 @@ Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**.
 
 ### Cambiado
 
+- Comentarios de `ejemplo.ts`, `hogares-tipo.ts` y `supabase/seed.sql` actualizados con las filas vigentes de la
+  bitácora (35 y 36) y con Bairon como responsable del catálogo de artefactos (2026-12-03).
 - Los datos de referencia se leen desde Supabase cuando está configurado; si no, se usan los de ejemplo
   (`src/lib/estado/referencia.svelte.ts`) (2026-11-22).
 - El hogar se guarda también en Supabase, con un token anónimo generado en el navegador; si no hay conexión,
